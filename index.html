@@ -84,6 +84,22 @@ h3{font-size:15px;font-weight:700}
 .next{margin-top:16px;font-size:14px;color:var(--sub)}
 .empty{padding:26px 0;color:var(--sub)}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+/* 수업 복습 카드 */
+.rvb{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:16px;background:var(--panel);border-radius:8px;padding:12px 16px;font-weight:700;font-size:15px;text-align:left}.rvb:hover{background:#c3d3e6}.rvb span{font-weight:500;font-size:14px;color:#33425a}
+#rvc{margin:auto;border:0;border-radius:16px;width:min(440px,calc(100vw - 24px));max-width:none;max-height:none;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 16px 48px rgba(23,36,59,.28)}#rvc::backdrop{background:rgba(23,36,59,.5)}
+.rc-x{position:absolute;right:8px;top:8px;z-index:2;width:44px;height:44px;font-size:24px;line-height:1;color:#33425a}
+.rc-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;height:min(540px,calc(100dvh - 96px))}.rc-t::-webkit-scrollbar{display:none}
+.rc{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:flex;flex-direction:column;padding:28px 28px 20px}
+.rc>small{font-size:14px;font-weight:700;color:var(--accent);padding-right:44px}
+.rc h3{font-size:28px;line-height:1.42;font-weight:800;letter-spacing:-.035em;margin-top:14px;text-wrap:pretty}
+.rc-o{margin-top:16px;background:var(--soft);border-radius:10px;padding:12px 16px;font-size:15.5px;line-height:1.6}.rc-o b{display:block;font-size:13.5px;color:var(--sub)}
+.rc-w{flex:1;display:flex;flex-direction:column;margin-top:18px;min-height:120px}.rc-w span{font-size:14px;font-weight:600;color:var(--sub)}.rc-w textarea{flex:1;width:100%;border:0;border-radius:0;resize:none;outline:0;background:repeating-linear-gradient(transparent 0 35px,#cfdae8 35px 36px) local;font:500 16px/36px Hahmlet,"Pretendard Variable",serif;letter-spacing:-.02em;color:var(--ink);padding:0 2px}.rc-w:focus-within span{color:var(--accent)}.rc-w textarea:focus{background-image:repeating-linear-gradient(transparent 0 35px,var(--accent) 35px 36px)}.rc-w textarea::placeholder{color:#6b7a91}
+.rc-m{margin-top:16px;font-size:16px;line-height:1.65;white-space:pre-wrap}.rc-m b{display:block;font-size:14px;color:var(--sub)}
+.rc-a{margin-top:16px;border-top:1px solid var(--line);padding-top:16px;font-size:16px;line-height:1.65}.rc-a p+p{margin-top:8px}.rc-a b{display:block;font-size:14px;color:var(--accent)}
+.rc-s{margin-top:auto;padding-top:16px}.rc-s button{width:100%;padding:13px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700}.rc-s button:hover{background:#244c81}.rc-s p{font-size:14px;color:var(--sub)}
+.rc.c0{background:var(--panel);position:relative;overflow:hidden;justify-content:flex-end}.rc.c0 .flake{position:absolute;right:-60px;top:-30px;width:300px;height:300px;opacity:.85;stroke-width:2.2}.rc.c0 h2{font-size:38px;line-height:1.25;font-weight:800;letter-spacing:-.04em;position:relative}.rc.c0 p{margin-top:14px;font-size:16px;color:#33425a;position:relative}
+.rc-n{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;border-top:1px solid var(--line);height:56px;text-align:center;font-size:15px;font-weight:600;color:#33425a}.rc-n button{height:100%;font-size:24px;color:var(--ink)}.rc-n button:disabled{opacity:.25;cursor:default}.rc-n button:hover:not(:disabled){background:var(--soft)}
+@media(max-width:820px){.rc{padding:24px 22px 18px}.rc h3{font-size:24px}.rc.c0 h2{font-size:34px}}
 /* 달력 */
 .cal2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 .cal{padding:0;overflow:hidden}.cal2>.stack{align-self:stretch;grid-template-rows:auto auto 1fr}.dday{background:var(--panel);border:3px solid #fff;border-radius:12px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:22px 24px;min-height:150px}.dday .flake{position:absolute;right:-44px;bottom:-44px;width:210px;height:210px;opacity:.8;stroke-width:2.2}.dday div{position:relative}.dday small{display:block;font-size:14px;font-weight:600;color:#274f86}.dday b{font-size:34px;font-weight:800;line-height:1.25;letter-spacing:-.03em}.dday div+div b{font-size:21px}.dday span{display:block;font-size:15px;color:#33425a}
@@ -380,6 +396,7 @@ nav.bot{display:none}
   </section>
 </div></main>
 <dialog id="soon" aria-labelledby="soon-t"></dialog>
+<dialog id="rvc" aria-label="수업 복습 카드"></dialog>
 <aside id="pop" aria-label="이번 주 숙제 알림" hidden></aside>
 <footer><div class="wrap">[오름] 국어학원 2028학년도 수능 정규반</div></footer>
 <nav class="bot" aria-label="메뉴"></nav>
@@ -402,6 +419,7 @@ const md=s=>{const d=D(s);return (d.getMonth()+1)+'/'+d.getDate()},dw=s=>'일월
 const gap=(a,b)=>Math.round((D(a)-D(b))/864e5),dd=n=>n===0?'오늘':'D-'+n;
 // P: 서버가 준 공개 내용. 시각은 기기 시계가 아니라 서버 시각에 흐른 시간을 더해 쓴다.
 // cur는 보고 있는 주차 번호이고, 비어 있으면 가장 최근 주차다.
+let RC={}; // 수업 복습 카드. review.json에 주차 번호로 적는다.
 let P=null,at=0,failed=false,busy=false,cur=null,ym=null,sel=null;
 const now=()=>new Date(+D(P.now)+Math.max(0,Date.now()-at)),today=()=>iso(now());
 const OP=()=>P.weeks.filter(w=>w.open),L=w=>w.sat||w.fri,late=()=>now()>=D(P.next);
@@ -443,7 +461,7 @@ function week(foc){
   const gd=w.kice?GD.kice:w.hw?GD.ebs:w.mocks.length&&!w.end?GD.mock:null;if(gd)cards[cards.length-1]=`<div class="stack">${cards[cards.length-1]}${guide(gd,1)}</div>`;
   $('#v-week').innerHTML=`<div class="hero">${isLast?flake:''}<div class="hero-t"><div class="wkbar num"><button id="pw" aria-label="지난 주차" ${c?'':'disabled'}>‹</button><span>${w.w}주차 ${days(w).map(x=>mdw(x[0])+(x[1]?' 휴강':'')).join(', ')}</span><button id="nw" aria-label="다음 주차" ${isLast?'disabled':''}>›</button></div><h1 tabindex="-1">${esc(tp[0])}${tp[1]?`<small>${tp.slice(1).map(esc).join('<br>')}</small>`:''}</h1>${isLast&&over?'':`<p class="sea">${esc(w.sea)}</p>`}</div>${isLast?facts(chk):`<dl class="facts one num">${chk}<button class="back" id="bk">이번 주로 돌아가기</button></dl>`}</div>
   ${isLast?due().map(x=>`<div class="note num"><span>${x[1]} <b>${x[0]}주차 숙제</b>를 검사합니다.</span><button data-w="${x[0]}">${x[0]}주차 숙제 보기</button></div>`).join(''):''}
-  <div class="three${cards.length<2?' pre':''}">${cards.join('')}<div class="stack">${pg||w.mocks.length?`<div class="card"><h2 style="margin-bottom:6px">${isLast?'이번 주':w.w+'주차'} 수업</h2>${w.mocks.length?`<ul class="rows">${w.mocks.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ul>`:''}${pg?rows(pg):''}${ag?`<p class="again">다시 본 지문: ${esc(ag)}</p>`:''}</div>`:''}${sysCard()}</div></div>
+  <div class="three${cards.length<2?' pre':''}">${cards.join('')}<div class="stack">${pg||w.mocks.length?`<div class="card"><h2 style="margin-bottom:6px">${isLast?'이번 주':w.w+'주차'} 수업</h2>${w.mocks.length?`<ul class="rows">${w.mocks.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ul>`:''}${pg?rows(pg):''}${ag?`<p class="again">다시 본 지문: ${esc(ag)}</p>`:''}${RC[w.w]?`<button class="rvb num" data-rc="${w.w}" aria-haspopup="dialog">${isLast?'이번 주':w.w+'주차'} 수업 복습<span>질문 ${RC[w.w].cards.length}개</span></button>`:''}</div>`:''}${sysCard()}</div></div>
   ${isLast&&P.nextWeek&&!late()?`<p class="next num">${P.nextWeek[0]}주차는 ${mdw(P.nextWeek[1])} 18:00에 열립니다.</p>`:''}`;
   const mv=(id,d)=>{const b=$('#'+id);if(b)b.onclick=()=>{cur=op[c+d].w;week(id)}};mv('pw',-1);mv('nw',1);if($('#bk'))$('#bk').onclick=()=>{cur=null;week('h')};
   document.querySelectorAll('#v-week [data-w]').forEach(b=>b.onclick=()=>{cur=+b.dataset.w;week('h')});
@@ -504,6 +522,29 @@ $('#lib').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!
   $('#soon').innerHTML=`<form method="dialog"><em class="tag">곧 오픈</em><h2 class="kt" id="soon-t">${x[0]}</h2><p class="when"><small>올라오는 시기</small><b>${x[1]}</b></p><p>${x[2]}</p><p class="sub">시기는 진도에 따라 바뀔 수 있습니다.</p><button class="go" autofocus>확인</button></form>`;$('#soon').showModal()});
 $('#soon').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 $('#csys').innerHTML=sysCard();
+// 수업 복습 카드. 질문을 먼저 보고, 답은 눌러서 본다.
+const rcT=a=>a.map(x=>Array.isArray(x)?`<p><b>${esc(x[0])}</b>${esc(x[1])}</p>`:`<p>${esc(x)}</p>`).join('');
+function cards(n){
+  const r=RC[n],el=$('#rvc'),N=r.cards.length,K='oreum3-rc'+n;let my={};try{my=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  const wr=(i,l)=>`<label class="rc-w"><span>${l}</span><textarea data-i="${i}" maxlength="400" placeholder="떠오르는 대로 적어 봅니다.">${esc(my[i]||'')}</textarea></label>`;
+  const a=[`<article class="rc c0">${flake}<h2 tabindex="-1">${n}주차<br>수업 복습</h2><p>질문 ${N}개입니다. 교재를 덮고 답을 먼저 적은 뒤,<br>답을 확인하고 교재에서 근거를 찾습니다.<br>적은 답은 이 기기에만 남습니다.</p></article>`,
+   ...r.cards.map((c,i)=>`<article class="rc"><small>질문 ${i+1} ${esc(c.k)}</small><h3 tabindex="-1">${esc(c.q)}</h3>${c.s?`<p class="rc-o"><b>${esc(c.s[0])}</b>${esc(c.s[1])}</p>`:''}${wr(i,'내 답')}<div class="rc-m" hidden></div><div class="rc-a" hidden>${Array.isArray(c.a[0])?'':'<b>답</b>'}${rcT(c.a)}</div><div class="rc-s"><button>답 보기</button><p hidden>다시 볼 곳: ${esc(c.p)}</p></div></article>`),
+   `<article class="rc"><small>마지막 질문</small><h3 tabindex="-1">${esc(r.last)}</h3>${wr('z','내 문장')}</article>`,
+   `<article class="rc"><small>${n}주차 정리</small><h3 tabindex="-1">다음 지문에서도 이렇게 읽습니다.</h3><div class="rc-a">${rcT(r.sum)}</div></article>`];
+  el.innerHTML=`<button class="rc-x" aria-label="복습 카드 닫기">×</button><div class="rc-t">${a.join('')}</div><div class="rc-n num"><button aria-label="앞 카드">‹</button><span aria-live="polite"></span><button aria-label="다음 카드">›</button></div>`;
+  const t=el.querySelector('.rc-t'),[pv,nx]=el.querySelectorAll('.rc-n button'),all=[...t.children];let i=-1;
+  const at=()=>Math.round(t.scrollLeft/t.clientWidth)||0;
+  const sync=()=>{const k=at();if(k===i)return;i=k;all.forEach((c,j)=>c.inert=j!==k);el.querySelector('.rc-n span').textContent=`${k+1} / ${all.length}`;pv.disabled=!k;nx.disabled=k===all.length-1};
+  const mv=d=>{const k=Math.max(0,Math.min(all.length-1,at()+d));t.scrollTo({left:k*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  pv.onclick=()=>mv(-1);nx.onclick=()=>mv(1);t.onscroll=sync;
+  el.onkeydown=e=>{if(e.target.tagName!=='TEXTAREA'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();mv(e.key==='ArrowLeft'?-1:1)}};
+  el.querySelector('.rc-x').onclick=()=>el.close();el.onclick=e=>{if(e.target===el)el.close()};
+  t.addEventListener('click',e=>{const b=e.target.closest('.rc-s button');if(!b)return;const c=b.closest('.rc'),w=c.querySelector('.rc-w'),m=c.querySelector('.rc-m'),v=w.querySelector('textarea').value.trim();if(v){m.innerHTML=`<b>내 답</b>${esc(v)}`;m.hidden=false}w.remove();c.querySelector('.rc-a').hidden=false;b.nextElementSibling.hidden=false;b.remove();c.querySelector('h3').focus({preventScroll:true})});
+  t.oninput=e=>{my[e.target.dataset.i]=e.target.value;try{localStorage.setItem(K,JSON.stringify(my))}catch(x){}};
+  el.showModal();t.scrollLeft=0;sync();nx.focus();
+}
+$('#v-week').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(b)cards(b.dataset.rc)});
+fetch('review.json?v=1').then(r=>r.ok?r.json():{}).then(j=>{RC=j;if(P)week()}).catch(()=>{});
 // 수강 후기 전문은 가까이 내려왔을 때 reviews.json에서 한 번만 받는다.
 const RK=[['g3','고3과 N수'],['g2','고2'],['yt','유튜브']];let RV=null,rk=0,ro=false;
 function rev(){
