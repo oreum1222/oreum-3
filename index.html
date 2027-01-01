@@ -174,23 +174,20 @@ main{overflow-x:clip}.cover{position:relative;margin:-24px calc(50% - 50vw) 0;he
 .opt>div,.real>div,.box{border:1.5px solid #9db4d1;border-radius:10px;padding:14px 16px}.opt b{display:block;font-size:19px;line-height:1.5}.opt span,.real span{font-size:15px;color:var(--sub);display:block}
 /* 수강 후기 */
 .hl{font-weight:700;background:linear-gradient(transparent 62%,#c3d8f3 62%)}
-.rvw{margin-top:64px;text-align:center}.rvw .kt.big{font-size:32px}.rvw q{quotes:none;display:block}.rvw .sub{margin-top:6px;font-size:15px}
-.memo{position:relative;display:block;width:100%;text-align:left;font-size:16px;color:#1d2a42;padding:30px 24px 18px;background:#fbf4d3;box-shadow:0 1px 1px rgba(23,36,59,.08),0 10px 18px -8px rgba(23,36,59,.28);border-radius:2px 2px 22px 2px/2px 2px 8px 2px;transform:rotate(var(--r,0deg));transition:transform .18s,box-shadow .18s}
-.memo img{display:block;width:100%;height:auto}
-.memo:before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(190,209,230,.72);transform:rotate(var(--p,-2deg));clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,97% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0)}
-.memo:hover{transform:rotate(0) translateY(-4px);box-shadow:0 1px 1px rgba(23,36,59,.08),0 18px 26px -10px rgba(23,36,59,.34);z-index:2}
-.memo>span{display:block;margin-top:10px;font:600 14px Hahmlet,serif;letter-spacing:-.02em;color:#4a5b76;text-align:right}
-.memo.k1{background:#dceaf8}.memo.k2{background:#fff}.memo.k3{background:#e8e5f5}
-.memo.m0{max-width:760px;margin:44px auto 48px;padding:40px 48px 26px;--r:-.7deg;background:#fff}.memo.m0:before{width:130px;margin-left:-65px;height:30px;top:-15px}.memo.m0>span{font-size:16px}
-#memos{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:26px;align-items:start}#memos>div{display:grid;gap:34px}
-.memo.in{animation:stick .5s both}@keyframes stick{from{opacity:0;transform:rotate(calc(var(--r)*4)) translateY(26px)}}#more{height:1px}
-@media(prefers-reduced-motion:reduce){.memo.in{animation:none}.memo{transition:none}}
-.gh{display:inline-block;background:#fff;border:1.5px solid #9db4d1;color:#22406b;font-weight:700;font-size:15px;padding:8px 16px;border-radius:8px}.gh:hover{border-color:var(--accent);background:var(--soft)}.rvw .rvb{margin:44px auto 0;padding:12px 28px}
-#rvl span{font-size:14px;font-weight:600;color:#274f86}
-#rvd{margin:auto;border:3px solid var(--panel);border-radius:14px;width:min(760px,calc(100vw - 24px));height:min(820px,calc(100dvh - 40px));color:var(--ink);background:#fff;overflow:hidden}#rvd[open]{display:flex;flex-direction:column}#rvd::backdrop{background:rgba(23,36,59,.38)}
-.rvd-h{padding:18px 22px 14px;border-bottom:1px solid var(--line);position:relative}.rvd-h .x{position:absolute;right:10px;top:10px;width:44px;height:44px;font-size:24px;line-height:1;color:var(--sub)}.rvd-h .ytab{margin-top:12px}
+.rvw{margin-top:64px}.rvw .kt.big{font-size:32px}.rvw .sub{margin-top:6px;font-size:15px}.rvw figure{margin:0}.rvw blockquote{margin:0;text-wrap:pretty}
+.fhero{max-width:860px;margin:26px auto 40px!important;padding-top:44px;text-align:center;position:relative}.fhero:before,.fq:before,.r26 article:before{content:"\201C";display:block;font-family:Hahmlet,serif;color:#a9c3e2}
+.fhero:before{position:absolute;top:0;left:0;right:0;font-size:80px;line-height:1}.fhero blockquote{font-size:clamp(20px,2.6vw,29px);line-height:1.55;font-weight:700;letter-spacing:-.01em;text-wrap:balance}.fhero figcaption{margin-top:16px;font-size:14px;font-weight:700;color:var(--accent)}
+.fqg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.fq,.r26 article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px 20px}
+.fq{display:flex;flex-direction:column}.fq:before{font-size:32px;line-height:.8;height:20px;margin-bottom:8px}.fq blockquote{font-size:16px;line-height:1.65;font-weight:600}.fq figcaption{margin-top:auto;padding-top:14px;font-size:13px;font-weight:700;color:var(--sub)}
+.rv-h{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:56px 0 20px}.rv-h h3{font-size:24px}.rvk{display:flex;gap:8px;flex-wrap:wrap}
+.rvk button{font-weight:700;font-size:15px;padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub)}.rvk button:hover{border-color:var(--accent)}.rvk button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.fold2{max-height:560px;overflow:hidden;-webkit-mask:linear-gradient(#000 calc(100% - 240px),transparent);mask:linear-gradient(#000 calc(100% - 240px),transparent)}.fold2.open{max-height:none;-webkit-mask:none;mask:none}
+.r26{column-count:3;column-gap:16px}.r26 article{break-inside:avoid;padding:22px 22px 18px;margin-bottom:16px}.r26 article:before{font-size:28px;line-height:.9;height:20px;margin-bottom:4px}
+.r26 p{font-size:14.5px;line-height:1.78;white-space:pre-line;margin:0 0 16px}.r26 span{display:block;border-top:1px dashed #b9c8da;padding-top:12px;font-size:13px;font-weight:700;color:var(--sub)}
+.rv-b{text-align:center;margin-top:24px}.rv-b button{font-weight:700;font-size:15px;color:var(--accent);background:#fff;border:1px solid #9db4d1;border-radius:999px;padding:13px 30px}.rv-b button:hover{border-color:var(--accent);background:var(--soft)}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.fhero,.fq{animation:rise both;animation-timeline:view();animation-range:entry 0% entry 60%}}}@keyframes rise{from{opacity:.25;transform:translateY(22px)}}
+.gh{display:inline-block;background:#fff;border:1.5px solid #9db4d1;color:#22406b;font-weight:700;font-size:15px;padding:8px 16px;border-radius:8px}.gh:hover{border-color:var(--accent);background:var(--soft)}
 .ytab button{padding:9px 18px;border-radius:8px;font-weight:600;color:#33425a}.ytab button[aria-current]{background:#fff;color:var(--ink);font-weight:800}
-#rvl{overflow-y:auto;overscroll-behavior:contain;padding:14px 22px 22px;flex:1;outline:0}#rvl article{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}#rvl article.on{border:2px solid var(--accent)}#rvl img{display:block;width:100%;height:auto;max-width:672px;margin-bottom:10px}
 /* 이번 해 */
 .ytab{display:flex;gap:6px;background:var(--panel);border:3px solid #fff;border-radius:12px;padding:4px;width:max-content;max-width:100%}
 .ytab a{padding:9px 22px;border-radius:8px;font-weight:600;color:#33425a;text-align:center}.ytab a[aria-current]{background:#fff;color:var(--ink);font-weight:800}
@@ -261,7 +258,7 @@ h1,.kt,.rv1 q,.con,#soon .when b,.nl i,.nl b,.me-c b,.opt b,.real b,.tr>b,.tri l
 .alloc i{font-style:normal;font-weight:600;text-align:center;padding:9px 4px;border-radius:6px;background:#e8edf4;min-width:0}.alloc .x{border:1.5px dashed #8fa1ba;background:none}.alloc .nw i{background:var(--panel)}
 footer{color:var(--sub);font-size:13px;padding:0 0 32px}
 nav.bot{display:none}
-@media(min-width:821px) and (max-width:1100px){.me{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 22px}.me .big br{display:none}.cv{grid-template:100%/minmax(0,1fr) 360px}.cv h1{font-size:54px}.sig{left:auto;right:24px;margin:0;width:360px}#memos{gap:20px}}
+@media(min-width:821px) and (max-width:1100px){.me{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 22px}.me .big br{display:none}.cv{grid-template:100%/minmax(0,1fr) 360px}.cv h1{font-size:54px}.fqg{grid-template-columns:1fr 1fr}.fq:last-child{grid-column:1/-1}.r26{column-count:2}.sig{left:auto;right:24px;margin:0;width:360px}}
 @media(max-width:820px){
  body{padding-bottom:64px}
  .wrap{padding:0 16px}
@@ -303,14 +300,14 @@ nav.bot{display:none}
  .c2,.c3,.reg,.tri{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}.con{font-size:16px;padding:10px 8px;margin-top:14px}
  .nl.c3 li,.opt>div,.real>div,.box,.nw{padding:13px 14px}.nl i{font-size:26px}.nl b{font-size:17px}.nw>p{min-height:0}
  .cover{margin:-14px -16px 0;height:auto;padding-bottom:40px}.cv{display:block;padding:26px 20px 0;height:auto}.cv-t{padding:0}.cv h1{font-size:42px}.cv-s{font-size:16.5px;margin-top:8px}#cvd{margin-top:16px;gap:18px;min-height:52px}#cvd div+div{padding-left:18px}#cvd dd{font-size:21px}#cvd small{font-size:14px}.cv-b{margin-top:16px;gap:8px}.cv-b a{font-size:15px;padding:11px 14px;flex:1;text-align:center}.cv-p{height:334px;margin-top:12px}.cv-p img{height:100%}.hill{height:104px}#cx svg{left:calc(50% + var(--mx));top:var(--my);width:var(--mz);height:var(--mz)}#cx .np{display:none}.sig{left:0;right:0;margin:0;width:auto;bottom:10px}.sig b{font-size:19px}.sig span{font-size:15px}
- .rvw{margin-top:44px}.rvw .kt.big{font-size:24px}.memo.m0{padding:32px 24px 18px;margin:32px auto 34px}
+ .rvw{margin-top:44px}.rvw .kt.big{font-size:24px}.fqg{grid-template-columns:minmax(0,1fr);gap:12px}.r26{column-count:1}.fhero{margin:18px auto 30px!important}.rv-h{margin:40px 0 16px}.rvk{width:100%;gap:6px}.rvk button{flex:1;padding:9px 4px;font-size:14px;white-space:nowrap}
  .me{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px;margin-top:14px}.me-c{grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:0}.me-c>div{border-left:0;border-top:1px solid #a9bbd1;padding:9px 2px;display:grid;grid-template-columns:72px 1fr;column-gap:10px}.me-c small{grid-column:2}.me-c b{grid-column:1;grid-row:1/5;font-size:24px}.me-c span,.me-c .more{grid-column:2;margin-top:0;justify-self:start}
  .tt{gap:8px}.tt>div{padding:10px 12px}.tt strong{font-size:16px;display:block}
  .ytab{width:100%}.ytab a{flex:1;padding:10px 4px;font-size:15px}
  .tl{display:none}.tlm{display:block;margin-top:8px}.tlm li{display:grid;grid-template-columns:74px 1fr;gap:8px;padding:8px;border-top:1px solid #e8eef5;font-size:15px}.tlm li:first-child{border:0}.tlm em{font-style:normal;font-weight:700;color:var(--accent)}.tlm .on{background:#e6eef8;border-radius:8px}
  .venn{max-width:290px;margin:0 auto}.tri li{grid-template-columns:118px 22px 1fr;gap:8px;font-size:15px}.tri li>b{font-size:15px;padding:6px 4px}.aw{width:22px}
  .al i{font-size:14px;padding:7px 8px;flex-direction:column;gap:0;justify-content:center;text-align:center;line-height:1.3}.al i b{font-size:20px}.al .s i{font-size:12.5px;padding:5px 2px}.al .s i b{font-size:16px}
- #rvl img[width='290']{max-width:380px} .rvd-h{padding:14px 14px 12px}#rvl{padding:12px 14px}.ytab button{flex:1;padding:9px 4px;font-size:14px;white-space:nowrap}
+ .ytab button{flex:1;padding:9px 4px;font-size:14px;white-space:nowrap}
  .nws{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -16px 0;padding:0 16px 6px;gap:10px}.nws .nw{flex:0 0 82%;scroll-snap-align:center}
  .bars{grid-template-columns:minmax(0,1fr)}.goal{font-size:14px}.q>span{right:14px;font-size:64px}
  .tree li b{font-size:14px;letter-spacing:-.03em}.tree li span{font-size:13px}.in2 .tree+.tree{margin-top:14px}
@@ -376,12 +373,12 @@ nav.bot{display:none}
       <dl class="kv num"><dt>대상</dt><dd>2028학년도 수능을 보는 고3</dd><dt>숙제</dt><dd>평가원 기출과 교재 예습을 내고, 다음 수업 때 검사합니다.</dd><dt>문의</dt><dd><a href="tel:031-391-7452">031-391-7452</a>, <a href="tel:010-2452-7452">010-2452-7452</a></dd><dt>소식</dt><dd><a href="https://blog.naver.com/gpkoreanmaster" target="_blank" rel="noopener">블로그</a></dd></dl></div>
       <div id="csys"></div></div>
     <div class="rvw"><h2 class="kt big">학생들이 <em>직접 남긴</em> 후기</h2><p class="sub">2026년 가경T와 함께한 고3과 N수 수강생이 남긴 후기입니다. 본인 동의 아래 익명으로 싣습니다.</p>
-      <button class="memo m0" data-r="0,15" data-t="단순히 문제를 많이 풀게 하는 수업이 아니라, 문제를 풀어가는 **올바른 방법과 사고 과정**을 알려주시는 수업이었습니다.&#10;덕분에 **수능에서도 1등급**을 받아 안정적으로 최저를 충족시킬 수 있었습니다."><picture><source media="(max-width:820px)" srcset="memo-lead-m.svg" width="302" height="270"><img src="memo-lead.svg" width="664" height="200" alt="단순히 문제를 많이 풀게 하는 수업이 아니라, 문제를 풀어가는 올바른 방법과 사고 과정을 알려주시는 수업이었습니다. 덕분에 수능에서도 1등급을 받아 안정적으로 최저를 충족시킬 수 있었습니다."></picture><span>고3 수강생</span></button>
-      <div id="memos"></div><div id="more" aria-hidden="true"></div>
-      <button class="gh rvb" data-r="0">후기 전문 33편 읽기</button></div>
+      <figure class="fhero"><blockquote>국어는 타고난 감각이 있어야 한다고 생각했는데, 올바른 방법을 배우고 <b class="hl">꾸준히 연습하면 충분히 달라질 수 있다</b>는 걸 직접 경험했습니다.</blockquote><figcaption>고3 수강생</figcaption></figure>
+      <div class="fqg"><figure class="fq"><blockquote>억지로 머리에 쑤셔넣는 수업이 아니라, 일주일에 한 번 듣는 것만으로 자연스럽게 <b class="hl">체화되는</b> 과정이 느껴졌어요.</blockquote><figcaption>N수 수강생</figcaption></figure><figure class="fq"><blockquote>문법 개념을 선생님 수업을 들은 이후로 재수할 때 따로 공부하지 않았는데, <b class="hl">2027 수능 언매 다 맞았다</b>.</blockquote><figcaption>N수 수강생</figcaption></figure><figure class="fq"><blockquote>꾸준히 숙제하고 수업때 하시는 말대로 적용하다 보니까 <b class="hl">수능날 94점</b> 나와서 표점 평소보다 잘 받아갈 수 있었습니다!!</blockquote><figcaption>고3 수강생</figcaption></figure><figure class="fq"><blockquote>솔직히 가경쌤을 고2말때 만난게 후회가 됩니다. 쫌더 일찍 뵙더라면 <b class="hl">인생역전</b>을 할수 있었습니다.</blockquote><figcaption>고3 수강생</figcaption></figure><figure class="fq"><blockquote><b class="hl">문제를 풀다가 시간이 부족하면 넘어가라는 조언</b>이 실제수능에서도 정말 큰 도움이 된것 같습니다.</blockquote><figcaption>고3 수강생</figcaption></figure><figure class="fq"><blockquote>공부를 할때 막연히 열심히가 아니라 <b class="hl">어떻게 열심히 해야하는지 무엇이 우선순위인지</b> 알려주셔서 감사했습니다.</blockquote><figcaption>고3 수강생</figcaption></figure><figure class="fq"><blockquote>단순히 문제를 많이 풀게 하는 수업이 아니라, 문제를 풀어가는 <b class="hl">올바른 방법과 사고 과정</b>을 알려주시는 수업이었습니다. 덕분에 <b class="hl">수능에서도 1등급</b>을 받아 안정적으로 최저를 충족시킬 수 있었습니다.</blockquote><figcaption>고3 수강생</figcaption></figure><figure class="fq"><blockquote>밤 늦게까지도 질문을 하면 <b class="hl">성심성의하고 이해하기 쉽게 설명</b>을 해주셔서 저도 동기를 받아 더욱 공부를 열심히 했었습니다.</blockquote><figcaption>고3 수강생</figcaption></figure><figure class="fq"><blockquote>그 순간 어려웠던 문제를 <b class="hl">학생들이 오독하는 사고부터 짚어주셔서</b> 단순 문제 이해뿐 아니라 타 지문에도 적용까지 할 수 있었습니다.</blockquote><figcaption>고3 수강생</figcaption></figure></div>
+      <div class="rv-h"><h3 class="kt">후기 <em>전문</em></h3><div class="rvk" id="rvk" role="group" aria-label="후기 고르기"></div></div>
+      <div class="fold2" id="rvf"><div class="r26" id="rvl"></div></div><div class="rv-b"><button id="rvm" aria-expanded="false" aria-controls="rvf" hidden></button></div></div>
   </section>
 </div></main>
-<dialog id="rvd" aria-labelledby="rvd-t"><div class="rvd-h"><h2 class="kt" id="rvd-t">수강 후기</h2><button class="x" aria-label="후기 닫기">×</button><div class="ytab" id="rvk" role="group" aria-label="후기 고르기"></div></div><div id="rvl" tabindex="-1"></div></dialog>
 <dialog id="soon" aria-labelledby="soon-t"></dialog>
 <aside id="pop" aria-label="이번 주 숙제 알림" hidden></aside>
 <footer><div class="wrap">[오름] 국어학원 2028학년도 수능 정규반</div></footer>
@@ -507,29 +504,18 @@ $('#lib').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!
   $('#soon').innerHTML=`<form method="dialog"><em class="tag">곧 오픈</em><h2 class="kt" id="soon-t">${x[0]}</h2><p class="when"><small>올라오는 시기</small><b>${x[1]}</b></p><p>${x[2]}</p><p class="sub">시기는 진도에 따라 바뀔 수 있습니다.</p><button class="go" autofocus>확인</button></form>`;$('#soon').showModal()});
 $('#soon').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 $('#csys').innerHTML=sysCard();
-// 수강 후기 전문은 처음 누를 때 reviews.json에서 한 번만 받는다.
-const RK=[['g3','고3과 N수'],['g2','고2'],['yt','유튜브']];let RV=null;
-async function rev(k,n){
-  const d=$('#rvd'),l=$('#rvl');if(!d.open)d.showModal();
-  if(!RV){l.innerHTML='<p class="sub">불러오는 중입니다.</p>';try{await getRV()}catch(e){l.innerHTML='<p>후기를 불러오지 못했습니다. 잠시 뒤에 다시 열어 주세요.</p>';return}}
-  $('#rvk').innerHTML=RK.map((x,i)=>`<button data-r="${i}" ${i===k?'aria-current="true"':''}>${x[1]} ${RV[x[0]].length}</button>`).join('');
-  const sm=innerWidth<620,kk=RK[k][0];l.innerHTML=RV[kk].map(([w,t,h],i)=>`<article><img src="full-${kk}-${i}${sm?'-m':''}.svg" width="${sm?290:672}" height="${h[+sm]}" loading="lazy" alt="${esc(t.replace(/\*\*/g,''))}"><span>${esc(w)}</span></article>`).join('');
-  l.scrollTop=0;const a=n>=0&&l.children[n];if(a){a.classList.add('on');l.scrollTop=a.offsetTop-l.offsetTop-12}l.focus({preventScroll:true});
+// 수강 후기 전문은 가까이 내려왔을 때 reviews.json에서 한 번만 받는다.
+const RK=[['g3','고3과 N수'],['g2','고2'],['yt','유튜브']];let RV=null,rk=0,ro=false;
+function rev(){
+  const f=$('#rvf'),m=$('#rvm'),a=RV[RK[rk][0]];
+  $('#rvk').innerHTML=RK.map((x,i)=>`<button data-r="${i}" aria-pressed="${i===rk}">${x[1]} ${RV[x[0]].length}</button>`).join('');
+  $('#rvl').innerHTML=a.map(([w,t])=>`<article><p>${esc(t).replace(/\*\*(.*?)\*\*/gs,'<b class="hl">$1</b>')}</p><span>${esc(w)}</span></article>`).join('');
+  f.classList.add('open');const big=f.offsetHeight>700;f.classList.toggle('open',ro||!big);m.hidden=!big;m.textContent=ro?'후기 접기':`후기 ${a.length}편 모두 펼치기`;m.setAttribute('aria-expanded',ro);
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){const [k,n]=b.dataset.r.split(',');rev(+k,n===undefined?-1:+n)}});
-$('#rvd').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('.x'))e.currentTarget.close()});
-// 메모지는 아래로 내릴 때마다 여섯 장씩 가장 짧은 줄에 붙인다.
-let mi0=0,cols=[];const RO=[-1.4,.9,-.6,1.5,-1,.6,1.1];
-const getRV=async()=>{if(!RV){const r=await fetch('reviews.json?v=2');if(!r.ok)throw 0;RV=await r.json()}return RV};
-async function memo(){
-  let v;try{v=await getRV()}catch(e){return}const box=$('#memos');
-  if(!cols.length){const n=innerWidth<821?1:innerWidth<1000?2:3;box.style.setProperty("--n",n);for(let i=0;i<n;i++)box.append(document.createElement('div'));cols=[...box.children]}
-  const end=Math.min(mi0+6,v.note.length);for(;mi0<end;mi0++){const [i,t,ht]=v.note[mi0],b=document.createElement('button');
-    b.className='memo in k'+mi0%4;b.dataset.r='0,'+i;b.style.cssText=`--r:${RO[mi0%7]}deg;--p:${RO[(mi0+3)%7]*3}deg;animation-delay:${mi0%3*90}ms`;
-    b.innerHTML=`<img src="memo-${i}.svg" width="292" height="${ht}" alt="${esc(t.replace(/\*\*/g,''))}"><span>${esc(v.g3[i][0])}</span>`;cols.reduce((a,c)=>c.offsetHeight<a.offsetHeight?c:a).append(b)}
-  if(mi0>=v.note.length)mio.disconnect();else{mio.unobserve($('#more'));mio.observe($('#more'))}
-}
-const mio=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))memo()},{rootMargin:'0px 0px 120px'});mio.observe($('#more'));
+$('#rvk').onclick=e=>{const b=e.target.closest('[data-r]');if(b){rk=+b.dataset.r;rev();$(`#rvk [data-r="${rk}"]`).focus({preventScroll:true})}};
+$('#rvm').onclick=()=>{ro=!ro;rev();if(!ro)$('.rv-h').scrollIntoView({block:'center'})};
+const rio=new IntersectionObserver(async e=>{if(!e.some(x=>x.isIntersecting))return;rio.disconnect();
+  try{const r=await fetch('reviews.json?v=3');if(!r.ok)throw 0;RV=await r.json();rev()}catch(x){$('#rvf').classList.add('open');$('#rvl').innerHTML='<p>후기를 불러오지 못했습니다. 잠시 뒤에 다시 열어 주세요.</p>'}},{rootMargin:'0px 0px 900px'});rio.observe($('.rv-h'));
 // 표지의 눈결정과 내리는 눈
 (()=>{// 가지 [줄기에서 나는 자리, 길이, 잔가지 수]. 가지는 줄기와 60도로 벌어진다.
   const S3=Math.sqrt(3)/2,n1=v=>v.toFixed(1),arm=a=>{let d='M0-10V-96';a.forEach(([y,l,k])=>[1,-1].forEach(s=>{const e=t=>[s*S3*l*t,-y-l*t/2];d+=`M0-${y}L${n1(e(1)[0])} ${n1(e(1)[1])}`;
