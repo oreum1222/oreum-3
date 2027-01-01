@@ -190,7 +190,7 @@ main{overflow-x:clip}.cover{position:relative;margin:-24px calc(50% - 50vw) 0;he
 #rvd{margin:auto;border:3px solid var(--panel);border-radius:14px;width:min(760px,calc(100vw - 24px));height:min(820px,calc(100dvh - 40px));color:var(--ink);background:#fff;overflow:hidden}#rvd[open]{display:flex;flex-direction:column}#rvd::backdrop{background:rgba(23,36,59,.38)}
 .rvd-h{padding:18px 22px 14px;border-bottom:1px solid var(--line);position:relative}.rvd-h .x{position:absolute;right:10px;top:10px;width:44px;height:44px;font-size:24px;line-height:1;color:var(--sub)}.rvd-h .ytab{margin-top:12px}
 .ytab button{padding:9px 18px;border-radius:8px;font-weight:600;color:#33425a}.ytab button[aria-current]{background:#fff;color:var(--ink);font-weight:800}
-#rvl{overflow-y:auto;overscroll-behavior:contain;padding:14px 22px 22px;flex:1;outline:0}#rvl article{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}#rvl article.on{border:2px solid var(--accent)}#rvl p{white-space:pre-line;line-height:1.75;margin-bottom:8px}
+#rvl{overflow-y:auto;overscroll-behavior:contain;padding:14px 22px 22px;flex:1;outline:0}#rvl article{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}#rvl article.on{border:2px solid var(--accent)}#rvl img{display:block;width:100%;height:auto;max-width:672px;margin-bottom:10px}
 /* 이번 해 */
 .ytab{display:flex;gap:6px;background:var(--panel);border:3px solid #fff;border-radius:12px;padding:4px;width:max-content;max-width:100%}
 .ytab a{padding:9px 22px;border-radius:8px;font-weight:600;color:#33425a;text-align:center}.ytab a[aria-current]{background:#fff;color:var(--ink);font-weight:800}
@@ -310,7 +310,7 @@ nav.bot{display:none}
  .tl{display:none}.tlm{display:block;margin-top:8px}.tlm li{display:grid;grid-template-columns:74px 1fr;gap:8px;padding:8px;border-top:1px solid #e8eef5;font-size:15px}.tlm li:first-child{border:0}.tlm em{font-style:normal;font-weight:700;color:var(--accent)}.tlm .on{background:#e6eef8;border-radius:8px}
  .venn{max-width:290px;margin:0 auto}.tri li{grid-template-columns:118px 22px 1fr;gap:8px;font-size:15px}.tri li>b{font-size:15px;padding:6px 4px}.aw{width:22px}
  .al i{font-size:14px;padding:7px 8px;flex-direction:column;gap:0;justify-content:center;text-align:center;line-height:1.3}.al i b{font-size:20px}.al .s i{font-size:12.5px;padding:5px 2px}.al .s i b{font-size:16px}
- .rvd-h{padding:14px 14px 12px}#rvl{padding:12px 14px}.ytab button{flex:1;padding:9px 4px;font-size:14px;white-space:nowrap}
+ #rvl img[width='290']{max-width:380px} .rvd-h{padding:14px 14px 12px}#rvl{padding:12px 14px}.ytab button{flex:1;padding:9px 4px;font-size:14px;white-space:nowrap}
  .nws{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -16px 0;padding:0 16px 6px;gap:10px}.nws .nw{flex:0 0 82%;scroll-snap-align:center}
  .bars{grid-template-columns:minmax(0,1fr)}.goal{font-size:14px}.q>span{right:14px;font-size:64px}
  .tree li b{font-size:14px;letter-spacing:-.03em}.tree li span{font-size:13px}.in2 .tree+.tree{margin-top:14px}
@@ -513,14 +513,14 @@ async function rev(k,n){
   const d=$('#rvd'),l=$('#rvl');if(!d.open)d.showModal();
   if(!RV){l.innerHTML='<p class="sub">불러오는 중입니다.</p>';try{await getRV()}catch(e){l.innerHTML='<p>후기를 불러오지 못했습니다. 잠시 뒤에 다시 열어 주세요.</p>';return}}
   $('#rvk').innerHTML=RK.map((x,i)=>`<button data-r="${i}" ${i===k?'aria-current="true"':''}>${x[1]} ${RV[x[0]].length}</button>`).join('');
-  l.innerHTML=RV[RK[k][0]].map(([w,t])=>`<article><p>${esc(t).replace(/\*\*(.*?)\*\*/gs,'<b class="hl">$1</b>')}</p><span>${esc(w)}</span></article>`).join('');
+  const sm=innerWidth<620,kk=RK[k][0];l.innerHTML=RV[kk].map(([w,t,h],i)=>`<article><img src="full-${kk}-${i}${sm?'-m':''}.svg" width="${sm?290:672}" height="${h[+sm]}" loading="lazy" alt="${esc(t.replace(/\*\*/g,''))}"><span>${esc(w)}</span></article>`).join('');
   l.scrollTop=0;const a=n>=0&&l.children[n];if(a){a.classList.add('on');l.scrollTop=a.offsetTop-l.offsetTop-12}l.focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){const [k,n]=b.dataset.r.split(',');rev(+k,n===undefined?-1:+n)}});
 $('#rvd').addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('.x'))e.currentTarget.close()});
 // 메모지는 아래로 내릴 때마다 여섯 장씩 가장 짧은 줄에 붙인다.
 let mi0=0,cols=[];const RO=[-1.4,.9,-.6,1.5,-1,.6,1.1];
-const getRV=async()=>{if(!RV){const r=await fetch('reviews.json');if(!r.ok)throw 0;RV=await r.json()}return RV};
+const getRV=async()=>{if(!RV){const r=await fetch('reviews.json?v=2');if(!r.ok)throw 0;RV=await r.json()}return RV};
 async function memo(){
   let v;try{v=await getRV()}catch(e){return}const box=$('#memos');
   if(!cols.length){const n=innerWidth<821?1:innerWidth<1000?2:3;box.style.setProperty("--n",n);for(let i=0;i<n;i++)box.append(document.createElement('div'));cols=[...box.children]}
